@@ -27,9 +27,12 @@ public class UserBookingService {
 
     private final TrainService trainService;
 
+    private final TicketService ticketService;
+    
     public UserBookingService() throws IOException{
         loadUsers();
         trainService = new TrainService();
+        ticketService = new TicketService();
     }
 
     public void loadUsers() throws IOException{
@@ -102,18 +105,14 @@ public class UserBookingService {
         try{
             Boolean bookingStatus = trainService.bookTrainSeat(trainSelectedForBooking, row, seat);
             if (bookingStatus) {
-                Ticket newTicket = new Ticket(
-                    UUID.randomUUID().toString(),
-                    loggedInUser.getUserId(),
-                    trainSelectedForBooking.getStations().get(0),
-                    trainSelectedForBooking.getStations().get(trainSelectedForBooking.getStations().size() - 1),
-                    java.time.LocalDate.now().toString(),
-                    trainSelectedForBooking
-                );
-                loggedInUser.getTicketsBooked().add(newTicket);
-                saveUserListToFile();
+                Ticket newTicket = ticketService.createTicket(loggedInUser.getUserId(), trainSelectedForBooking);
+                if (newTicket != null) {
+                    loggedInUser.getTicketsBooked().add(newTicket);
+                    saveUserListToFile();
+                    return Boolean.TRUE;
+                }
             }
-            return bookingStatus;
+            return Boolean.FALSE ;
         }
         catch (Exception e) {
             e.printStackTrace();
