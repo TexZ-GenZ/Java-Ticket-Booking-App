@@ -3,6 +3,7 @@ package ticketBooking.services;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -59,6 +60,30 @@ public class TrainService {
     private void saveTrainListToFile() throws IOException {
         File trains = new File(TRAINS_PATH);
         objectMapper.writeValue(trains, trainList);
+    }
+
+    public Boolean clearSeat(String trainId, int row, int seat) throws IOException {
+        Optional<Train> train = trainList.stream()
+                .filter(candidate -> candidate.getTrainId().equals(trainId))
+                .findFirst()
+                ;
+        if (train.isEmpty()) {
+            return Boolean.FALSE;
+        }
+        List<List<Integer>> seats = train.get().getSeats();
+        if (row < 0 || row >= seats.size() || seat < 0 || seat >= seats.get(row).size()
+                || seats.get(row).get(seat) != 1) {
+            return Boolean.FALSE;
+        }
+
+        seats.get(row).set(seat, 0);
+        try {
+            saveTrainListToFile();
+            return Boolean.TRUE;
+        } catch (IOException e) {
+            seats.get(row).set(seat, 1);
+            throw e;
+        }
     }
 
 }

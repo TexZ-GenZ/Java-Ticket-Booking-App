@@ -15,6 +15,8 @@ public class Train {
 
     private List<String> stations;
 
+    public static final int SEATS_PER_ROW = 4;
+
     public Train() {
     }
 

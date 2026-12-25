@@ -13,21 +13,28 @@ public class Ticket {
 
     private Train train;
 
+    private Boolean isCancelled;
+
+    private Integer seatNumber;
+
     public Ticket() {
     }
 
-    public Ticket(String ticketId, String userId, String source, String destination, String dateOfTravel, Train train) {
+    public Ticket(String ticketId, String userId, String source, String destination, String dateOfTravel, Train train, Integer seatNumber) {
         this.ticketId = ticketId;
         this.userId = userId;
         this.source = source;
         this.destination = destination;
         this.dateOfTravel = dateOfTravel;
         this.train = train;
+        this.isCancelled = false;
+        this.seatNumber = seatNumber;
     }
 
     public String getTicketInfo() {
-        return String.format("Ticket ID: %s belongs to User %s from %s to %s on %s", ticketId, userId, source,
-                destination, dateOfTravel);
+        return "Ticket ID: " + ticketId + ", User ID: " + userId + ", Source: " + source + ", Destination: " + destination
+                + ", Date of Travel: " + dateOfTravel + ", Train No: " + train.getTrainNo() + ", Seat Number: " + seatNumber
+                + ", Status: " + (isCancelled ? "Cancelled" : "Active");
     }
 
     public String getTicketId() {
@@ -77,4 +84,17 @@ public class Ticket {
     public void setTrain(Train train) {
         this.train = train;
     }
+
+    public Boolean getIsCancelled() {
+        return isCancelled;
+    }
+
+    public void setIsCancelled(Boolean isCancelled) {
+        this.isCancelled = isCancelled;
+    }
+
+    public Integer getSeatNumber() {
+        return seatNumber;
+    }
+
 }

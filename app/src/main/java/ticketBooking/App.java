@@ -134,23 +134,32 @@ public class App {
                     break;
                 case 6:
                     // Cancel a booking
-                    break;
-                case 7:
-                    System.out.println("Fetching booking history for the logged-in user...");
-                    List<Ticket> bookedTickets = userBookingService.bookingHistory();
-                    if (bookedTickets.isEmpty()) {
-                        System.out.println("No bookings found.");
+                    userBookingService.showBookingHistory();
+                    List<Ticket> tickets = userBookingService.bookingHistory();
+                    if (tickets.isEmpty()) {
+                        System.out.println("No bookings available to cancel.");
+                        break;
+                    }
+                    System.out.println("Select the ticket to cancel by pressing 1,2,3,...:");
+                    int ticketIndex = scanner.nextInt();
+                    if (ticketIndex < 1 || ticketIndex > tickets.size()) {
+                        System.out.println("Invalid ticket index.");
+                        break;
+                    }
+                    String ticketIdToCancel = tickets.get(ticketIndex - 1).getTicketId();
+                    Boolean cancellationSuccess = userBookingService.cancelBooking(ticketIdToCancel);
+                    if (cancellationSuccess) {
+                        System.out.println("Ticket cancelled successfully!");
                     } else {
-                        for (Ticket ticket : bookedTickets) {
-                            System.out.println("Ticket ID: " + ticket.getTicketId());
-                            System.out.println("From: " + ticket.getSource());
-                            System.out.println("To: " + ticket.getDestination());
-                            System.out.println("Date: " + ticket.getDateOfTravel());
-                            System.out.println("---");
-                        }
+                        System.out.println("Failed to cancel the ticket.");
                     }
                     break;
+                case 7:
+                    userBookingService.showBookingHistory();
+                    break;
                 case 8:
+                    System.out.println("Logging out and exiting the application. Goodbye!");
+                    userBookingService.logoutUser();
                     break;
                 default:
                     System.out.println("Invalid option. Please try again.");
