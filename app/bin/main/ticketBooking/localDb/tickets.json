@@ -1,0 +1,31 @@
+[
+  {
+    "ticketId": "TKT-2027-0001",
+    "userId": "USR-001",
+    "source": "New Delhi",
+    "destination": "Bhopal",
+    "dateOfTravel": "2027-01-15",
+    "train": {
+      "trainId": "TR-12001",
+      "trainNo": "12001",
+      "seats": [
+        [0, 0, 0, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ],
+      "stationTimes": {
+        "New Delhi": "06:00:00",
+        "Agra Cantt": "08:00:00",
+        "Gwalior": "10:00:00",
+        "Jhansi": "11:30:00",
+        "Bhopal": "14:30:00"
+      },
+      "stations": ["New Delhi", "Agra Cantt", "Gwalior", "Jhansi", "Bhopal"]
+    }
+  }
+]

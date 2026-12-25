@@ -1,34 +1,36 @@
 [
   {
     "name": "Aarav Sharma",
-    "password": "demo-pass-1",
-    "hashedPassword": "",
+    "password": "$2b$10$Qu83zkBk8Ta63o7sbsLpUudHUISS2GJNx.sw5J76byDOtCyGE55Um",
+    "hashedPassword": "$2b$10$Qu83zkBk8Ta63o7sbsLpUudHUISS2GJNx.sw5J76byDOtCyGE55Um",
     "ticketsBooked": [
       {
-        "ticketId": "TKT-0001",
+        "ticketId": "TKT-2027-0001",
         "userId": "USR-001",
-        "source": "Delhi",
-        "destination": "Jaipur",
-        "dateOfTravel": "2026-12-30",
+        "source": "New Delhi",
+        "destination": "Bhopal",
+        "dateOfTravel": "2027-01-15",
         "train": {
-          "trainId": "TR-1001",
+          "trainId": "TR-12001",
           "trainNo": "12001",
           "seats": [
             [0, 0, 0, 0],
             [0, 1, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0],
-            [0, 0, 1, 0],
+            [0, 0, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0],
             [0, 0, 0, 0]
           ],
           "stationTimes": {
-            "Delhi": "06:00:00",
-            "Agra": "08:10:00",
-            "Jaipur": "11:30:00"
+            "New Delhi": "06:00:00",
+            "Agra Cantt": "08:00:00",
+            "Gwalior": "10:00:00",
+            "Jhansi": "11:30:00",
+            "Bhopal": "14:30:00"
           },
-          "stations": ["Delhi", "Agra", "Jaipur"]
+          "stations": ["New Delhi", "Agra Cantt", "Gwalior", "Jhansi", "Bhopal"]
         }
       }
     ],
@@ -36,8 +38,8 @@
   },
   {
     "name": "Mira Patel",
-    "password": "demo-pass-2",
-    "hashedPassword": "",
+    "password": "$2b$10$LCWXO/YgfI2BTl0kYnyAU.DQdMUuaXBeQG4juSNW19JA4YtWgqJBC",
+    "hashedPassword": "$2b$10$LCWXO/YgfI2BTl0kYnyAU.DQdMUuaXBeQG4juSNW19JA4YtWgqJBC",
     "ticketsBooked": [],
     "userId": "USR-002"
   }
