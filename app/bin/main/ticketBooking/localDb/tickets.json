@@ -1,31 +1,387 @@
 [
-  {
-    "ticketId": "TKT-2027-0001",
-    "userId": "USR-001",
-    "source": "Delhi",
-    "destination": "Bhopal",
-    "dateOfTravel": "2027-01-15",
-    "train": {
-      "trainId": "TR-12001",
-      "trainNo": "12001",
-      "seats": [
-        [0, 0, 0, 0],
-        [0, 1, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0],
-        [0, 0, 0, 0]
-      ],
-      "stationTimes": {
-        "Delhi": "06:00:00",
-        "Agra": "08:00:00",
-        "Gwalior": "10:00:00",
-        "Jhansi": "11:30:00",
-        "Bhopal": "14:30:00"
-      },
-      "stations": ["Delhi", "Agra", "Gwalior", "Jhansi", "Bhopal"]
+    {
+        "ticketId": "1f0e55bc-561b-45dc-b3d2-cd14cd1eaee5",
+        "userId": "87ed6ddc-0482-4316-a86e-ad2b15bea303",
+        "source": "Delhi",
+        "destination": "Bengaluru",
+        "dateOfTravel": "2026-12-26",
+        "train": {
+            "trainId": "TR-12627",
+            "trainNo": "12627",
+            "seats": [
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "stationTimes": {
+                "Delhi": "19:20:00",
+                "Jhansi": "23:40:00",
+                "Bhopal": "04:45:00",
+                "Nagpur": "10:30:00",
+                "Bengaluru": "10:30:00"
+            },
+            "stations": [
+                "Delhi",
+                "Jhansi",
+                "Bhopal",
+                "Nagpur",
+                "Bengaluru"
+            ]
+        },
+        "isCancelled": true,
+        "seatNumber": 8
+    },
+    {
+        "ticketId": "72d49a32-6590-4b87-abb0-c52160e972f4",
+        "userId": "87ed6ddc-0482-4316-a86e-ad2b15bea303",
+        "source": "Delhi",
+        "destination": "Bengaluru",
+        "dateOfTravel": "2026-12-26",
+        "train": {
+            "trainId": "TR-12627",
+            "trainNo": "12627",
+            "seats": [
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "stationTimes": {
+                "Delhi": "19:20:00",
+                "Jhansi": "23:40:00",
+                "Bhopal": "04:45:00",
+                "Nagpur": "10:30:00",
+                "Bengaluru": "10:30:00"
+            },
+            "stations": [
+                "Delhi",
+                "Jhansi",
+                "Bhopal",
+                "Nagpur",
+                "Bengaluru"
+            ]
+        },
+        "isCancelled": true,
+        "seatNumber": 22
+    },
+    {
+        "ticketId": "ddc0a4a6-d227-4b7f-9b7a-34857f76ba08",
+        "userId": "87ed6ddc-0482-4316-a86e-ad2b15bea303",
+        "source": "Delhi",
+        "destination": "Bengaluru",
+        "dateOfTravel": "2026-12-26",
+        "train": {
+            "trainId": "TR-12627",
+            "trainNo": "12627",
+            "seats": [
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "stationTimes": {
+                "Delhi": "19:20:00",
+                "Jhansi": "23:40:00",
+                "Bhopal": "04:45:00",
+                "Nagpur": "10:30:00",
+                "Bengaluru": "10:30:00"
+            },
+            "stations": [
+                "Delhi",
+                "Jhansi",
+                "Bhopal",
+                "Nagpur",
+                "Bengaluru"
+            ]
+        },
+        "isCancelled": true,
+        "seatNumber": 22
+    },
+    {
+        "ticketId": "821fd5e7-9b7a-43f2-a885-d354748e225f",
+        "userId": "cead7ab5-6cb9-4a7d-9f8f-3d961519bae9",
+        "source": "Delhi",
+        "destination": "Bhopal",
+        "dateOfTravel": "2026-12-26",
+        "train": {
+            "trainId": "TR-12001",
+            "trainNo": "12001",
+            "seats": [
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "stationTimes": {
+                "Delhi": "06:00:00",
+                "Agra": "08:00:00",
+                "Gwalior": "10:00:00",
+                "Jhansi": "11:30:00",
+                "Bhopal": "14:30:00"
+            },
+            "stations": [
+                "Delhi",
+                "Agra",
+                "Gwalior",
+                "Jhansi",
+                "Bhopal"
+            ]
+        },
+        "isCancelled": false,
+        "seatNumber": 11
+    },
+    {
+        "ticketId": "ddf8414d-67e9-4738-93d8-3cb16766bcd6",
+        "userId": "87ed6ddc-0482-4316-a86e-ad2b15bea303",
+        "source": "Delhi",
+        "destination": "Bhopal",
+        "dateOfTravel": "2026-12-26",
+        "train": {
+            "trainId": "TR-12001",
+            "trainNo": "12001",
+            "seats": [
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0
+                ]
+            ],
+            "stationTimes": {
+                "Delhi": "06:00:00",
+                "Agra": "08:00:00",
+                "Gwalior": "10:00:00",
+                "Jhansi": "11:30:00",
+                "Bhopal": "14:30:00"
+            },
+            "stations": [
+                "Delhi",
+                "Agra",
+                "Gwalior",
+                "Jhansi",
+                "Bhopal"
+            ]
+        },
+        "isCancelled": false,
+        "seatNumber": 26
     }
-  }
 ]

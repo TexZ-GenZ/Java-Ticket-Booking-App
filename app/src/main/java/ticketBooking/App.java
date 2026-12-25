@@ -32,7 +32,7 @@ public class App {
 
         Scanner scanner = new Scanner(System.in);
         Train trainSelectedForBooking = new Train();
-        while (option != 8) {
+        while (option != 7) {
             System.out.println("Please select an option:");
             System.out.println("1. Sign Up");
             System.out.println("2. Login");
@@ -40,8 +40,7 @@ public class App {
             System.out.println("4. Search Trains");
             System.out.println("5. Book a Seat");
             System.out.println("6. Cancel a Booking");
-            System.out.println("7. Booking History");
-            System.out.println("8. Exit");
+            System.out.println("7. Exit");
 
             option = scanner.nextInt();
             scanner.nextLine(); // Consume newline
@@ -76,7 +75,7 @@ public class App {
 
                 case 3:
                     System.out.println("Fetching bookings for the logged-in user...");
-                    userBookingService.fetchBooking();
+                    userBookingService.showBookingHistory();
                     break;
                 case 4:
                     System.out.println("Searching for trains...");
@@ -84,13 +83,13 @@ public class App {
                     String source = scanner.next();
                     System.out.println("Type the destination station :");
                     String destination = scanner.next();
-                    
+
                     List<Train> trains = userBookingService.getTrains(source, destination);
-                    int index = 1 ; 
-                    for(Train t : trains){
-                        System.out.println(index++ +" Train id : "+t.getTrainId());
-                        for(Map.Entry<String,String> entry : t.getStationTimes().entrySet()){
-                            System.out.println("Station : "+entry.getKey()+" Time : "+entry.getValue());
+                    int index = 1;
+                    for (Train t : trains) {
+                        System.out.println(index++ + " Train id : " + t.getTrainId());
+                        for (Map.Entry<String, String> entry : t.getStationTimes().entrySet()) {
+                            System.out.println("Station : " + entry.getKey() + " Time : " + entry.getValue());
                         }
                     }
                     if (trains.isEmpty()) {
@@ -103,7 +102,7 @@ public class App {
                         System.out.println("Enter a Valid train index next time.");
                         break;
                     }
-                    trainSelectedForBooking = trains.get(trainIdxForBooking-1);
+                    trainSelectedForBooking = trains.get(trainIdxForBooking - 1);
                     break;
                 case 5:
                     // Book a seat
@@ -124,7 +123,7 @@ public class App {
                     int row = scanner.nextInt();
                     System.out.println("Enter the seat number to book a seat:");
                     int seat = scanner.nextInt();
-                    
+
                     Boolean bookingSuccess = userBookingService.bookSeat(trainSelectedForBooking, row - 1, seat - 1);
                     if (bookingSuccess) {
                         System.out.println("Seat booked successfully!");
@@ -155,11 +154,13 @@ public class App {
                     }
                     break;
                 case 7:
-                    userBookingService.showBookingHistory();
-                    break;
-                case 8:
-                    System.out.println("Logging out and exiting the application. Goodbye!");
-                    userBookingService.logoutUser();
+                    Boolean logoutSuccess = userBookingService.logoutUser();
+                    if (logoutSuccess) {
+                        System.out.println("Successfully logged out.");
+                    } else {
+                        System.out.println("No user was logged in.");
+                    }
+                    System.out.println("Exiting the application. Goodbye!");
                     break;
                 default:
                     System.out.println("Invalid option. Please try again.");

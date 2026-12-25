@@ -20,7 +20,7 @@ public class UserBookingService {
 
     private User loggedInUser;
 
-    private static final String USERS_PATH = "../localDb/users.json";
+    private static final String USERS_PATH = "app/src/main/java/ticketBooking/localDb/users.json";
 
     private ObjectMapper objectMapper = new ObjectMapper();
 
@@ -43,7 +43,7 @@ public class UserBookingService {
     public Boolean loginUser(User user) {
         Optional<User> foundUser = userList.stream().filter(user1 -> {
             return user1.getName().equals(user.getName())
-                    && UserServiceUtil.checkPassword(user.getPassword(), user1.getPassword());
+                    && UserServiceUtil.checkPassword(user.getPassword(), user1.getHashedPassword());
         }).findFirst();
 
         if (foundUser.isPresent()) {
@@ -77,10 +77,6 @@ public class UserBookingService {
         objectMapper.writeValue(users, userList);
     }
 
-    public void fetchBooking() {
-        loggedInUser.printTickets();
-    }
-
     public Boolean cancelBooking(String ticketId) {
         List<Ticket> tickets = loggedInUser.getTicketsBooked();
         Optional<Ticket> ticketToCancel = tickets.stream().filter(ticket -> ticket.getTicketId().equals(ticketId))
@@ -91,11 +87,11 @@ public class UserBookingService {
                 if (!ticketService.cancelTicket(ticketId)) {
                     return Boolean.FALSE;
                 }
+                ticket.setIsCancelled(true);
                 int[] seatPosition = UserServiceUtil.getSeatPosition(ticket.getSeatNumber());
                 if (!trainService.clearSeat(ticket.getTrain().getTrainId(), seatPosition[0], seatPosition[1])) {
                     return Boolean.FALSE;
                 }
-                tickets.remove(ticket);
                 saveUserListToFile();
                 return Boolean.TRUE;
             } catch (IOException e) {

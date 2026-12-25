@@ -36,12 +36,6 @@ public class User {
         return this.hashedPassword;
     }
 
-    public void printTickets() {
-        for (int i = 0; i < ticketsBooked.size(); i++) {
-            System.out.println(ticketsBooked.get(i).getTicketInfo());
-        }
-    }
-
     public List<Ticket> getTicketsBooked() {
         return this.ticketsBooked;
     }

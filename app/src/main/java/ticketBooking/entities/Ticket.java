@@ -1,5 +1,7 @@
 package ticketBooking.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 public class Ticket {
     private String ticketId;
 
@@ -31,6 +33,7 @@ public class Ticket {
         this.seatNumber = seatNumber;
     }
 
+    @JsonIgnore
     public String getTicketInfo() {
         return "Ticket ID: " + ticketId + ", User ID: " + userId + ", Source: " + source + ", Destination: " + destination
                 + ", Date of Travel: " + dateOfTravel + ", Train No: " + train.getTrainNo() + ", Seat Number: " + seatNumber

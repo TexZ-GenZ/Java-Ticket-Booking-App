@@ -13,7 +13,7 @@ import ticketBooking.entities.Train;
 public class TrainService {
 
     private List<Train> trainList;
-    private static final String TRAINS_PATH = "../localDb/trains.json";
+    private static final String TRAINS_PATH = "app/src/main/java/ticketBooking/localDb/trains.json";
 
     private ObjectMapper objectMapper = new ObjectMapper();
 
