@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.UUID;
 
+import ticketBooking.entities.Ticket;
 import ticketBooking.entities.Train;
 import ticketBooking.entities.User;
 import ticketBooking.services.UserBookingService;
@@ -31,7 +32,7 @@ public class App {
 
         Scanner scanner = new Scanner(System.in);
         Train trainSelectedForBooking = new Train();
-        while (option != 7) {
+        while (option != 8) {
             System.out.println("Please select an option:");
             System.out.println("1. Sign Up");
             System.out.println("2. Login");
@@ -39,7 +40,8 @@ public class App {
             System.out.println("4. Search Trains");
             System.out.println("5. Book a Seat");
             System.out.println("6. Cancel a Booking");
-            System.out.println("7. Exit");
+            System.out.println("7. Booking History");
+            System.out.println("8. Exit");
 
             option = scanner.nextInt();
             scanner.nextLine(); // Consume newline
@@ -131,10 +133,24 @@ public class App {
                     }
                     break;
                 case 6:
-                    // Handle logout
+                    // Cancel a booking
                     break;
                 case 7:
-                    System.out.println("Exiting the application.");
+                    System.out.println("Fetching booking history for the logged-in user...");
+                    List<Ticket> bookedTickets = userBookingService.bookingHistory();
+                    if (bookedTickets.isEmpty()) {
+                        System.out.println("No bookings found.");
+                    } else {
+                        for (Ticket ticket : bookedTickets) {
+                            System.out.println("Ticket ID: " + ticket.getTicketId());
+                            System.out.println("From: " + ticket.getSource());
+                            System.out.println("To: " + ticket.getDestination());
+                            System.out.println("Date: " + ticket.getDateOfTravel());
+                            System.out.println("---");
+                        }
+                    }
+                    break;
+                case 8:
                     break;
                 default:
                     System.out.println("Invalid option. Please try again.");

@@ -52,5 +52,4 @@ public class TicketService {
         objectMapper.writeValue(ticketsFile, tickets);
     }
 
-
 }

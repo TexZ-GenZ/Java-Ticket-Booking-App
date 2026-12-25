@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -118,6 +117,10 @@ public class UserBookingService {
             e.printStackTrace();
             return Boolean.FALSE ;
         }        
+    }
+
+    public List<Ticket> bookingHistory() {
+        return loggedInUser.getTicketsBooked();
     }
 
 }
